@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loading state</title>
+<!-- Trinity palette and three type voices are options. Values are ours. -->
+<style>
+/* Ours. Times, curves, distances, typography and theme values are design choices. The trinity palette (Split) and three type voices (Our translation) are options. Altitude (--dl-rise) is a contested option. */
+:root {
+  --dl-dur-xs: 140ms;
+  --dl-dur-sm: 240ms;
+  --dl-dur-md: 420ms;
+  --dl-dur-lg: 640ms;
+  --dl-dur-xl: 880ms;
+  --dl-beat: 120ms;
+  --dl-lead-in: 120ms;
+  --dl-hold: 320ms;
+  --dl-ease-swing: cubic-bezier(.42,0,.58,1);
+  --dl-ease-enter: cubic-bezier(.33,.58,.66,1);
+  --dl-ease-exit: cubic-bezier(.34,0,.67,.42);
+  --dl-ease-settle: cubic-bezier(.42,0,.58,1);
+  --dl-press-shift: 1px;
+  --dl-rise: 8px;
+  --dl-s1: 4px;
+  --dl-s2: 8px;
+  --dl-s3: 12px;
+  --dl-s4: 16px;
+  --dl-s5: 24px;
+  --dl-s6: 32px;
+  --dl-s7: 48px;
+  --dl-s8: 64px;
+  --dl-s9: 96px;
+  --dl-pause-sm: 32px;
+  --dl-pause-md: 64px;
+  --dl-pause-lg: 112px;
+  --dl-radius-sm: 4px;
+  --dl-radius-md: 8px;
+  --dl-radius-lg: 16px;
+  --dl-bg: #faf8f0;
+  --dl-surface: #f0eee5;
+  --dl-ink: #141520;
+  --dl-ink-2: #414250;
+  --dl-ink-3: #595966;
+  --dl-line: #cbcbd0;
+  --dl-life-1: #ffdad0;
+  --dl-life: #f4402b;
+  --dl-life-3: #9c261c;
+  --dl-soul-1: #fff0b8;
+  --dl-soul: #ffce35;
+  --dl-soul-3: #704700;
+  --dl-mind-1: #dfe6ff;
+  --dl-mind: #183ccc;
+  --dl-mind-3: #0b205f;
+  --dl-font-display: Newsreader, Georgia, serif;
+  --dl-font-text: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --dl-type-display: clamp(2.5rem, 6vw, 5rem);
+  --dl-type-h2: 2rem;
+  --dl-type-h3: 1.375rem;
+  --dl-type-body: 1.0625rem;
+  --dl-type-small: .875rem;
+  --dl-type-micro: .8125rem;
+  --dl-gap-con: 12px;
+  --dl-lead-con: 1.45;
+  --dl-amp-con: 4px;
+  --dl-measure-con: 54ch;
+  --dl-gap-nor: 16px;
+  --dl-lead-nor: 1.6;
+  --dl-amp-nor: 12px;
+  --dl-measure-nor: 66ch;
+  --dl-gap-ecc: 24px;
+  --dl-lead-ecc: 1.7;
+  --dl-amp-ecc: 28px;
+  --dl-measure-ecc: 78ch;
+}
+@media (prefers-reduced-motion: reduce) {
+:root {
+  --dl-dur-xs: 0ms;
+  --dl-dur-sm: 0ms;
+  --dl-dur-md: 0ms;
+  --dl-dur-lg: 0ms;
+  --dl-dur-xl: 0ms;
+  --dl-beat: 0ms;
+  --dl-lead-in: 0ms;
+  --dl-hold: 0ms;
+  --dl-press-shift: 0px;
+  --dl-rise: 0px;
+  --dl-amp-con: 0px;
+  --dl-amp-nor: 0px;
+  --dl-amp-ecc: 0px;
+}
+}
+</style>
+<body>
+<!-- Silence · The pendulum · The idle part rests -->
+<style>
+.dl-breath { background:var(--dl-bg); color:var(--dl-ink); padding:1.5rem 1rem; text-align:center; font:1rem/1.5 var(--dl-font-text) }
+.dl-breath i { display:block; margin:0 auto; width:4rem; height:4rem; background:var(--dl-mind); border-radius:50%; transform:scale(.5) }
+.dl-breath p { margin:1rem 0 }
+.dl-breath button { min-height:48px; background:var(--dl-mind); color:white; border:0; font:inherit; padding:.5rem 1rem; cursor:pointer }
+.dl-breath button:focus-visible { outline:3px solid var(--dl-ink); outline-offset:3px }
+@media (prefers-reduced-motion:no-preference) {
+  .dl-breath[data-loading] i { animation:dl-inhale calc(2 * var(--dl-dur-xl)) var(--dl-ease-swing) }
+}
+/* 30% in, 20% hold, 50% out. Ours, open question. */
+@keyframes dl-inhale {
+  0%, 100% { transform:scale(.5) }
+  30%, 50% { transform:scale(1) }
+}
+</style>
+<div class="dl-breath">
+  <i aria-hidden="true"></i>
+  <p role="status">Thursday programme</p>
+  <button type="button">Preview loading</button>
+</div>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  const text = root.querySelector('p');
+  const button = root.querySelector('button');
+  button.onclick = async () => {
+    if (root.hasAttribute('data-loading')) return;
+    root.setAttribute('data-loading', '');
+    button.setAttribute('aria-disabled', 'true');
+    text.textContent = 'Loading programme…';
+    // Demo only. In production await the actual result and handle errors.
+    const breath = root.querySelector('i').getAnimations()[0];
+    if (breath) await breath.finished.catch(() => {});
+    text.textContent = 'Night crossing at 8 pm';
+    button.removeAttribute('aria-disabled');
+    root.removeAttribute('data-loading');
+  };
+})();
+</script>
+</body></html>

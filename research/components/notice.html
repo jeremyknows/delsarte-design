@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notice</title>
+<!-- Trinity palette and three type voices are options. Values are ours. -->
+<style>
+/* Ours. Times, curves, distances, typography and theme values are design choices. The trinity palette (Split) and three type voices (Our translation) are options. Altitude (--dl-rise) is a contested option. */
+:root {
+  --dl-dur-xs: 140ms;
+  --dl-dur-sm: 240ms;
+  --dl-dur-md: 420ms;
+  --dl-dur-lg: 640ms;
+  --dl-dur-xl: 880ms;
+  --dl-beat: 120ms;
+  --dl-lead-in: 120ms;
+  --dl-hold: 320ms;
+  --dl-ease-swing: cubic-bezier(.42,0,.58,1);
+  --dl-ease-enter: cubic-bezier(.33,.58,.66,1);
+  --dl-ease-exit: cubic-bezier(.34,0,.67,.42);
+  --dl-ease-settle: cubic-bezier(.42,0,.58,1);
+  --dl-press-shift: 1px;
+  --dl-rise: 8px;
+  --dl-s1: 4px;
+  --dl-s2: 8px;
+  --dl-s3: 12px;
+  --dl-s4: 16px;
+  --dl-s5: 24px;
+  --dl-s6: 32px;
+  --dl-s7: 48px;
+  --dl-s8: 64px;
+  --dl-s9: 96px;
+  --dl-pause-sm: 32px;
+  --dl-pause-md: 64px;
+  --dl-pause-lg: 112px;
+  --dl-radius-sm: 4px;
+  --dl-radius-md: 8px;
+  --dl-radius-lg: 16px;
+  --dl-bg: #faf8f0;
+  --dl-surface: #f0eee5;
+  --dl-ink: #141520;
+  --dl-ink-2: #414250;
+  --dl-ink-3: #595966;
+  --dl-line: #cbcbd0;
+  --dl-life-1: #ffdad0;
+  --dl-life: #f4402b;
+  --dl-life-3: #9c261c;
+  --dl-soul-1: #fff0b8;
+  --dl-soul: #ffce35;
+  --dl-soul-3: #704700;
+  --dl-mind-1: #dfe6ff;
+  --dl-mind: #183ccc;
+  --dl-mind-3: #0b205f;
+  --dl-font-display: Newsreader, Georgia, serif;
+  --dl-font-text: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --dl-type-display: clamp(2.5rem, 6vw, 5rem);
+  --dl-type-h2: 2rem;
+  --dl-type-h3: 1.375rem;
+  --dl-type-body: 1.0625rem;
+  --dl-type-small: .875rem;
+  --dl-type-micro: .8125rem;
+  --dl-gap-con: 12px;
+  --dl-lead-con: 1.45;
+  --dl-amp-con: 4px;
+  --dl-measure-con: 54ch;
+  --dl-gap-nor: 16px;
+  --dl-lead-nor: 1.6;
+  --dl-amp-nor: 12px;
+  --dl-measure-nor: 66ch;
+  --dl-gap-ecc: 24px;
+  --dl-lead-ecc: 1.7;
+  --dl-amp-ecc: 28px;
+  --dl-measure-ecc: 78ch;
+}
+@media (prefers-reduced-motion: reduce) {
+:root {
+  --dl-dur-xs: 0ms;
+  --dl-dur-sm: 0ms;
+  --dl-dur-md: 0ms;
+  --dl-dur-lg: 0ms;
+  --dl-dur-xl: 0ms;
+  --dl-beat: 0ms;
+  --dl-lead-in: 0ms;
+  --dl-hold: 0ms;
+  --dl-press-shift: 0px;
+  --dl-rise: 0px;
+  --dl-amp-con: 0px;
+  --dl-amp-nor: 0px;
+  --dl-amp-ecc: 0px;
+}
+}
+</style>
+<body>
+<!-- Altitude (option, contested) · Silence -->
+<style>
+.dl-notice { color:var(--dl-ink); background:var(--dl-bg); padding:1rem; font:1rem/1.5 var(--dl-font-text) }
+.dl-notice label { display:flex; align-items:center; min-height:48px; gap:.75rem; cursor:pointer; margin-bottom:.75rem }
+.dl-notice input { accent-color:var(--dl-mind); margin:0; width:1.5rem; height:1.5rem; flex:none }
+.dl-notice button { border:0; padding:.5rem 1rem; font:inherit; background:var(--dl-mind); color:white; cursor:pointer; min-height:48px }
+.dl-notice :focus-visible { outline:3px solid var(--dl-ink); outline-offset:3px }
+.dl-notice p { margin:1.5rem 0 0; padding:1rem; background:var(--dl-soul); font:500 1.5rem/1.2 var(--dl-font-display) }
+@media (prefers-reduced-motion:no-preference) {
+  .dl-notice .dl-high { animation:dl-salute var(--dl-dur-md) var(--dl-ease-enter) }
+}
+@keyframes dl-salute { from { transform:translateY(var(--dl-rise)) } }
+</style>
+<section class="dl-notice">
+  <label><input type="checkbox"> Lift the tribute<br>Altitude option · Contested</label>
+  <button type="button">Take a bow</button>
+  <div role="status"></div>
+</section>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling;
+  root.querySelector('button').onclick = () => {
+    const tribute = document.createElement('p');
+    tribute.textContent = 'A standing ovation for the ensemble.';
+    if (root.querySelector('input').checked) tribute.className = 'dl-high';
+    root.querySelector('[role=status]').replaceChildren(tribute);
+  };
+})();
+</script>
+</body></html>

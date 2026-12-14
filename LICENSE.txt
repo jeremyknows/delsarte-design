@@ -1,0 +1,51 @@
+Delsarte Design
+for the web
+Copyright (c) 2026 Jeremy Knows
+
+Code · MIT License
+
+This covers the original code in scripts/ and kit/, references/tokens.css,
+research/tokens.json, research/components/*.html, references/night.html
+and original code samples in the documentation.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Method and notes · Creative Commons Attribution 4.0 International
+
+The original text of SKILL.md, README.md and the Markdown files under
+references/ and research/ is licensed under CC BY 4.0. This includes the
+method, instructions, case notes and original commentary.
+https://creativecommons.org/licenses/by/4.0/
+
+Credit Jeremy Knows, retain the supplied credits,
+link to the licence and indicate changes. Keep the source link if supplied.
+
+Third-party material · excluded from both grants
+
+Screenshots in references/cases/, the depicted sites, brand marks and other
+third-party material are excluded. Obtain any necessary permissions separately.
+Short quotations from modern scholars, including Benoît Gauthier, Elena Randi
+and Franck Waille, remain under their own terms. The grants cover only the
+contributors' original work. See research/sources.md for sources and credits.
+
+The decorative loop check in SKILL.md and the contrast and focus checks in
+references/audit.md were shortened and reworded from unslop by Damir
+Sokolovsky (@heydamir), licensed under CC BY 4.0.
+https://github.com/heydamir/unslop
+https://creativecommons.org/licenses/by/4.0/

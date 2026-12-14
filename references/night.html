@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night watch · Hilltop Observatory</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#142878;color:var(--ink);background:white;font:1.125rem/1.45 system-ui;margin:auto;max-width:42rem;padding:1rem}
+header{font-weight:bold;border-bottom:2px solid;padding:.6rem 0}
+.sky{margin:1.5rem 0;position:relative;padding:1.25rem;min-height:15rem;display:flex;flex-direction:column;justify-content:center}
+h1{margin:0;line-height:1.02;font-size:clamp(2.25rem,8vw,4rem);width:55%}
+.sky p{margin:1rem 0 0;width:50%}
+svg{display:none;width:45%;position:absolute;right:0;overflow:visible}
+button{color:inherit;background:white;min-height:48px;padding:0 1rem;font:inherit;border:2px solid var(--ink)}
+button[aria-pressed=true]{font-weight:bold;text-decoration:underline}
+button:focus-visible{outline:3px solid;outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:1rem}
+/* Reproduce the earlier layout only in the repair exercise. */
+.fault nav{min-width:34rem;justify-content:space-between}
+.sky-view .sky{background:var(--ink);color:white}
+.sky-view svg{display:block}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+ .sky-view .answer svg g:not([hidden]){animation:focus-in 420ms ease-in-out}
+ @keyframes focus-in{from{transform:translate(12px,0) scale(.88)}to{transform:none}}
+}
+@media(max-width:22rem){h1{font-size:1.9rem}.sky{padding:.8rem}}
+</style>
+<header>Hilltop Observatory</header>
+<main>
+<section class="sky">
+<h1>Night watch</h1><p>Friday<br>North lawn</p>
+<svg aria-hidden="true" viewBox="0 0 180 220" fill="currentColor">
+ <path d="M100 5l3 12 12 3-12 3-3 12-3-12-12-3 12-3ZM31 150l2 8 8 2-8 2-2 8-2-8-8-2 8-2Z"/>
+ <circle cx="146" cy="70" r="3"/><circle cx="116" cy="184" r="3"/>
+ <g id="moon"><path d="M121 136A57 57 0 1 1 61 48A61 61 0 0 0 121 136"/></g>
+ <g id="saturn" hidden><circle cx="86" cy="106" r="41"/>
+ <ellipse cx="86" cy="106" rx="76" ry="11" transform="rotate(-25 86 106)" stroke="currentColor" fill="none" stroke-width="5"/></g>
+</svg>
+</section>
+<p>Choose a telescope</p>
+<nav aria-label="Telescope"><button aria-pressed="true">Moon</button><button aria-pressed="false">Saturn</button></nav>
+<p role="status">Moon · 8 pm</p>
+</main>
+<script>
+if(location.search==='?fault') document.body.classList.add('fault')
+if(location.search==='?sky') document.body.classList.add('sky-view')
+const buttons=[...document.querySelectorAll('button')]
+buttons.forEach((button,i)=>button.onclick=()=>{
+ if(button.getAttribute('aria-pressed')==='true')return
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b===button))
+ document.querySelector('section').classList.add('answer')
+ document.querySelectorAll('g').forEach((g,j)=>g.toggleAttribute('hidden',i!==j))
+ document.querySelector('[role=status]').textContent=button.textContent+' · '+(8+i)+' pm'
+})
+</script>
+</html>

@@ -1,0 +1,8 @@
+.DS_Store
+__pycache__/
+tmp/
+node_modules/
+.venv/
+choices.json
+page.html
+preview.html
