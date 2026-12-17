@@ -5,12 +5,12 @@ license: MIT AND CC-BY-4.0 (see LICENSE.txt)
 compatibility: Python 3.10+ and a scriptable browser such as Playwright for the probe and preview checks. Works offline after setup.
 metadata:
   author: jeremyknows
-  version: "0.7.3"
+  version: "0.7.4"
 ---
 
 # Delsarte Design
 
-*for the web* · 0.7.3
+*for the web* · 0.7.4
 
 Help the owner see what a page could express and choose what stays. Use one process.
 The purpose procedure is ours. The sources give no procedure for finding an owner’s intention.
@@ -62,6 +62,9 @@ off limits, use a safe page hook or report the blocked patch. Leave shared files
 Keep words, links, data, controls, analytics, navigation, marks, contrast and task order.
 Keep a faithful Original. An inert span around unchanged words is allowed.
 After every change remeasure both widths. No task item may move down or disappear.
+Only a brief that states restructuring, never inferred or approved afterwards, allows one
+exception: secondary material may move down when the primary task’s first item rises or
+holds, no action joins its path and the [restructuring check](references/first-view.md) passes.
 
 ## 4. Choose by purpose
 

@@ -16,7 +16,7 @@ Use this one report template. Keep it to one page when possible. Link longer evi
 
 **Artwork** · What is newly drawn and what was cut or derived from the page’s own material.
 
-**First view at rest** · Record the first task positions in pixels and count visible rows before, after repairs and after each layer. Add a row per switch or link the measurements. Count a total separately. Name anything displaced.
+**First view at rest** · Record the first task positions in pixels and count visible rows before, after repairs and after each layer. Add a row per switch or link the measurements. Count a total separately. Name anything displaced. Under the [restructuring exception](first-view.md) quote the brief’s permission, link the strict alternative and name what moved down, its route and its cost in pixels, rows and actions.
 
 | First view at rest | Original | Repaired | Final and any loss |
 | --- | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Delsarte Design
 
-*for the web* · 0.7.3
+*for the web* · 0.7.4
 
 Give your coding agent an existing web page and a task a visitor needs to finish. You get a private preview where you can switch each change on and off.
 
